@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Magic Wings & Things | Memphis Best Wings</title>
+    <style>
+        :root {
+            --bg: #121212;
+            --bg2: #1a1a1a;
+            --bg3: #222;
+            --accent: #FF4500;
+            --accent2: #FF6B35;
+            --gold: #FFD700;
+            --text: #f1f1f1;
+            --text2: #aaa;
+            --border: #2a2a2a;
+            --star: #FFD700;
+            --card: #1e1e1e;
+            --green: #4CAF50;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(18, 18, 18, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 69, 0, 0.2);
+            transition: all 0.3s ease;
+            padding: 0 2rem;
+        }
+
+        nav.scrolled {
+            background: rgba(10, 10, 10, 0.95);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 70px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 900;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, var(--accent2), var(--accent), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            cursor: pointer;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-icon {
+            font-size: 2rem;
+            -webkit-text-fill-color: initial;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent2);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .btn-nav {
+            background: linear-gradient(135deg, var(--accent), #cc3700);
+            color: #fff !important;
+            padding: 0.7rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 700;
+            transition: all 0.3s ease !important;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(255, 69, 0, 0.4);
+        }
+
+        .btn-nav:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(255, 69, 0, 0.6);
+        }
+
+        .btn-nav::after {
+            display: none !important;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .hamburger span {
+            width: 28px;
+            height: 3px;
+            background: var(--text);
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 100px 2rem 80px;
+            background: radial-gradient(ellipse at center, #1a0a00 0%, #0a0a0a 50%, #000 100%);
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background:
+                radial-gradient(circle at 30% 40%, rgba(255, 69, 0, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 70% 60%, rgba(255, 107, 53, 0.06) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(255, 215, 0, 0.04) 0%, transparent 60%);
+            animation: heroGlow 8s ease-in-out infinite;
+        }
+
+        @keyframes heroGlow {
+            0%,
+            100% {
+                transform: translate(0, 0);
+            }
+            33% {
+                transform: translate(2%, -1%);
+            }
+            66% {
+                transform: translate(-1%, 2%);
+            }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 800px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255, 69, 0, 0.15);
+            border: 1px solid rgba(255, 69, 0, 0.4);
+            color: var(--accent2);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        .hero-badge .stars {
+            color: var(--gold);
+            margin: 0 0.3rem;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 900;
+            line-height: 1;
+            margin-bottom: 1rem;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        .hero h1 .magic {
+            background: linear-gradient(135deg, #FF6B35, #FF4500, #FFD700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero h1 .wings {
+            color: #fff;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: var(--text2);
+            margin-bottom: 2.5rem;
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease-out 0.6s both;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #FF4500, #cc3700);
+            color: #fff;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 30px rgba(255, 69, 0, 0.5);
+            letter-spacing: 0.5px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(255, 69, 0, 0.7);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #fff;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-decoration: none;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 0.5px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent2);
+            background: rgba(255, 107, 53, 0.1);
+            transform: translateY(-3px);
+        }
+
+        .hero-features {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease-out 0.8s both;
+        }
+
+        .hero-feature {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text2);
+            font-size: 0.9rem;
+        }
+
+        .hero-feature .icon {
+            font-size: 1.3rem;
+        }
+
+        .menu-section {
+            padding: 100px 2rem;
+            background: var(--bg2);
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 900;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-header h2 span {
+            background: linear-gradient(135deg, var(--accent2), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-header p {
+            color: var(--text2);
+            font-size: 1.1rem;
+        }
+
+        .menu-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .tab-nav {
+            display: flex;
+            gap: 0.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 2.5rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 0;
+        }
+
+        .tab-btn {
+            background: transparent;
+            color: var(--text2);
+            border: none;
+            padding: 0.8rem 1.8rem;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+            letter-spacing: 0.5px;
+            position: relative;
+            bottom: -1px;
+        }
+
+        .tab-btn:hover {
+            color: #fff;
+        }
+
+        .tab-btn.active {
+            color: var(--accent2);
+            border-bottom-color: var(--accent);
+        }
+
+        .tab-panel {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .menu-item {
+            background: var(--card);
+            border-radius: 16px;
+            padding: 1.8rem;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .menu-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .menu-item:hover {
+            border-color: rgba(255, 69, 0, 0.4);
+            transform: translateY(-4px);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .menu-item:hover::before {
+            opacity: 1;
+        }
+
+        .menu-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.5rem;
+            gap: 1rem;
+        }
+
+        .menu-item-name {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: #fff;
+        }
+
+        .menu-item-price {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--accent2);
+            white-space: nowrap;
+        }
+
+        .menu-item-desc {
+            color: var(--text2);
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin-bottom: 0.8rem;
+        }
+
+        .menu-item-tag {
+            display: inline-block;
+            background: rgba(255, 215, 0, 0.1);
+            color: var(--gold);
+            padding: 0.3rem 0.8rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .menu-item-tag.popular {
+            background: rgba(255, 69, 0, 0.15);
+            color: var(--accent2);
+        }
+
+        .reviews-section {
+            padding: 100px 2rem;
+            background: var(--bg);
+        }
+
+        .reviews-header-stats {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+        }
+
+        .rating-big {
+            text-align: center;
+        }
+
+        .rating-number {
+            font-size: 4rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--gold), #FFA500);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+        }
+
+        .rating-stars {
+            font-size: 1.5rem;
+            color: var(--gold);
+            letter-spacing: 3px;
+        }
+
+        .rating-count {
+            color: var(--text2);
+            font-size: 0.9rem;
+        }
+
+        .review-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .review-card {
+            background: var(--card);
+            border-radius: 16px;
+            padding: 1.8rem;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .review-card:hover {
+            border-color: rgba(255, 69, 0, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .review-card-header {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .review-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.1rem;
+            color: #fff;
+            flex-shrink: 0;
+        }
+
+        .review-name {
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        .review-date {
+            font-size: 0.8rem;
+            color: var(--text2);
+        }
+
+        .review-stars {
+            color: var(--gold);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .review-text {
+            color: #ccc;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            font-style: italic;
+            position: relative;
+            padding-left: 1rem;
+            border-left: 3px solid rgba(255, 69, 0, 0.3);
+        }
+
+        .location-section {
+            padding: 100px 2rem;
+            background: var(--bg2);
+            text-align: center;
+        }
+
+        .location-card {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--card);
+            border-radius: 20px;
+            padding: 3rem 2rem;
+            border: 1px solid var(--border);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        .location-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .location-address {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: #fff;
+        }
+
+        .location-city {
+            color: var(--text2);
+            margin-bottom: 1.5rem;
+        }
+
+        .location-phone {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: linear-gradient(135deg, var(--accent), #cc3700);
+            color: #fff;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 800;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 30px rgba(255, 69, 0, 0.5);
+            letter-spacing: 1px;
+        }
+
+        .location-phone:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(255, 69, 0, 0.7);
+        }
+
+        .location-hours {
+            display: inline-block;
+            background: rgba(76, 175, 80, 0.1);
+            color: var(--green);
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-top: 1.5rem;
+            border: 1px solid rgba(76, 175, 80, 0.3);
+        }
+
+        .location-badges {
+            display: flex;
+            gap: 0.8rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
+        }
+
+        .location-badge {
+            background: var(--bg3);
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            color: var(--text2);
+            border: 1px solid var(--border);
+        }
+
+        footer {
+            background: #0a0a0a;
+            padding: 2rem;
+            text-align: center;
+            border-top: 1px solid var(--border);
+        }
+
+        footer p {
+            color: var(--text2);
+            font-size: 0.85rem;
+        }
+
+        footer .love {
+            color: var(--accent);
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 70%;
+                max-width: 300px;
+                height: 100vh;
+                background: rgba(10, 10, 10, 0.98);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                justify-content: center;
+                gap: 2rem;
+                transition: right 0.4s ease;
+                border-left: 1px solid var(--border);
+            }
+            .nav-links.active {
+                right: 0;
+            }
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            .btn-primary,
+            .btn-secondary {
+                width: 100%;
+                justify-content: center;
+                max-width: 300px;
+            }
+            .tab-nav {
+                gap: 0.3rem;
+            }
+            .tab-btn {
+                padding: 0.6rem 1rem;
+                font-size: 0.85rem;
+            }
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+            .review-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav id="navbar">
+        <div class="nav-inner">
+            <a href="#" class="logo">
+                <span class="logo-icon">🍗</span> Magic Wings & Things
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#reviews">Reviews</a></li>
+                <li><a href="#location">Location</a></li>
+                <li><a href="tel:9013104284" class="btn-nav">📞 Order Now</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-badge">
+                ⭐ 4.6 <span class="stars">★★★★★</span> 122+ Reviews
+            </div>
+            <h1>
+                <span class="magic">Magic</span><br>
+                <span class="wings">Wings & Things</span>
+            </h1>
+            <p class="hero-subtitle">
+                Memphis' best-kept secret for crispy, flavorful wings, loaded Philly fries, and juicy burgers. Cooked fresh to order — one bite and they disappear!
+            </p>
+            <div class="hero-buttons">
+                <a href="#menu" class="btn-primary">🔥 View Today's Specials</a>
+                <a href="tel:9013104284" class="btn-secondary">📞 Call to Order</a>
+            </div>
+            <div class="hero-features">
+                <div class="hero-feature"><span class="icon">🍽️</span> Dine-in</div>
+                <div class="hero-feature"><span class="icon">🛍️</span> Takeout</div>
+                <div class="hero-feature"><span class="icon">🚗</span> Delivery</div>
+                <div class="hero-feature"><span class="icon">💵</span> $10–20/person</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="menu-section" id="menu">
+        <div class="menu-container">
+            <div class="section-header">
+                <h2>Our <span>Menu</span></h2>
+                <p>Fresh · Flavorful · Made to Order</p>
+            </div>
+            <div class="tab-nav">
+                <button class="tab-btn active" data-tab="magic-specials">✨ Magic Specials</button>
+                <button class="tab-btn" data-tab="wings">🍗 Wings</button>
+                <button class="tab-btn" data-tab="philly-fries">🍟 Philly Fries</button>
+                <button class="tab-btn" data-tab="burgers">🍔 Burgers</button>
+            </div>
+            <div class="tab-panel active" id="magic-specials">
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <div class="menu-item-header"><span class="menu-item-name">The Magic Special</span><span class="menu-item-price">$12+</span></div>
+                        <p class="menu-item-desc">Our signature combo — 5pc wings (your choice of flavor) + loaded Philly fries + drink. The crowd favorite!</p>
+                        <span class="menu-item-tag popular">🔥 Most Popular</span>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-item-header"><span class="menu-item-name">Dres Special</span><span class="menu-item-price">$12</span></div>
+                        <p class="menu-item-desc">Honey hot wings paired with our famous seasoned fries. A local legend's go-to order.</p>
+                        <span class="menu-item-tag">⭐ Customer Favorite</span>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-item-header"><span class="menu-item-name">The Trio</span><span class="menu-item-price">$18+</span></div>
+                        <p class="menu-item-desc">Wings + Philly Fries + Burger. Can't decide? Get it all. This one's for the hungry.</p>
+                        <span class="menu-item-tag popular">💪 Big Eater</span>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-item-header"><span class="menu-item-name">10pc Wing Combo</span><span class="menu-item-price">$14+</span></div>
+                        <p class="menu-item-desc">10 perfectly seasoned wings with fries and a drink. Choose from all our signature flavors.</p>
+                        <span class="menu-item-tag">💯 Value Pick</span>
+                    </div>
+                </div>
+            </div>
+            <div class="tab-panel" id="wings">
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <div class="menu-item-header"><span class="menu-item-name">Lemon Pepper Wings</span><span class="menu-item-price">5pc $8 / 10pc $14</span></div>
+                        <p class="menu-item-desc">The crunch and flavor is phenomenal — chef's kiss. Our most talked-about wings.</p>
+                        <span class="menu-item-tag popular">🔥 #1 Seller</span>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-item-header"><span class="menu-item-name">Honey Hot Wings</span><span class="menu-item-price">5pc $8 / 10pc $14</span></div>
+                        <p class="menu-item-desc">Sweet honey meets fiery heat. The perfect balance that keeps customers coming back.</p>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-item-header"><span class="menu-item-name">Honey Gold Wings</span><span class="menu-item-price">5pc $8 / 10pc $14</span></div>
+                        <p class="menu-item-desc">Sweet golden glaze on crispy wings. Certified hood classic trophy worthy.</p>
+                        <span class="menu-item-tag">🏆 Award Worthy</span>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-item-header"><span class="menu-item-name">Cajun Dry Rub Wings</span><span class="menu-item-price">5pc $8 / 10pc $14</span></div>
+                        <p class="menu-item-desc">Down South classic — dry Cajun seasoning with that perfect kick.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="tab-panel" id="philly-fries">
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <div class="menu-item-header"><span class="menu-item-name">Chicken Philly Fries</span><span class="menu-item-price">$10</span></div>
+                        <p class="menu-item-desc">Loaded fries topped with seasoned chicken, melted cheese, peppers & onions. The money maker!</p>
+                        <span class="menu-item-tag popular">🔥 MUST TRY</span>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-item-header"><span class="menu-item-name">Steak Philly Fries</span><span class="menu-item-price">$12</span></div>
+                        <p class="menu-item-desc">Tender steak, gooey cheese, grilled onions & peppers over crispy fries. A meal in itself.</p>
+                        <span class="menu-item-tag">🥩 Premium</span>
+                    </div>
+                </div>
+            </div>
+            <div class="tab-panel" id="burgers">
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <div class="menu-item-header"><span class="menu-item-name">Double Cheeseburger</span><span class="menu-item-price">$8</span></div>
+                        <p class="menu-item-desc">Two perfectly seasoned patties with double cheese. Absolutely wonderful.</p>
+                        <span class="menu-item-tag popular">🍔 Fan Favorite</span>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-item-header"><span class="menu-item-name">Burger Combo</span><span class="menu-item-price">$10</span></div>
+                        <p class="menu-item-desc">Burger + Fries + Drink. The complete meal deal.</p>
+                        <span class="menu-item-tag">💯 Best Value</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="reviews-section" id="reviews">
+        <div class="section-header">
+            <h2>What <span>Memphis</span> Says</h2>
+            <p>Real reviews from real customers who keep coming back</p>
+        </div>
+        <div class="reviews-header-stats">
+            <div class="rating-big">
+                <div class="rating-number">4.6</div>
+                <div class="rating-stars">★★★★★</div>
+                <div class="rating-count">122+ Google Reviews</div>
+            </div>
+        </div>
+        <div class="review-cards">
+            <div class="review-card">
+                <div class="review-card-header">
+                    <div class="review-avatar">S</div>
+                    <div><div class="review-name">SaDarius "Slim" Swansey</div><div class="review-date">Local Guide · 53 reviews</div></div>
+                </div>
+                <div class="review-stars">★★★★★</div>
+                <p class="review-text">"Yooo I've been here a couple times now and each time, they give you your money's worth 💯 they're food is definitely worth the price. They got some Philly fries dawg 🔥🔥🔥 — Tell em slim sent ya ✊🏾"</p>
+            </div>
+            <div class="review-card">
+                <div class="review-card-header">
+                    <div class="review-avatar">K</div>
+                    <div><div class="review-name">KIMMY MORGAN</div><div class="review-date">11 reviews</div></div>
+                </div>
+                <div class="review-stars">★★★★★</div>
+                <p class="review-text">"Best Wing Spot in the City!!!! EVERYTHING is Fiiiiire!! 10/10 Recommend!!! 👏🏾🙌🏾🩷"</p>
+            </div>
+            <div class="review-card">
+                <div class="review-card-header">
+                    <div class="review-avatar">D</div>
+                    <div><div class="review-name">Del Marshall</div><div class="review-date">Local Guide · 44 reviews</div></div>
+                </div>
+                <div class="review-stars">★★★★★</div>
+                <p class="review-text">"This place is heaven on earth. Definitely my go to spot. Honey gold sauce and magic sauce on the French frizzles is 100% Certified hood classic trophy worthy."</p>
+            </div>
+            <div class="review-card">
+                <div class="review-card-header">
+                    <div class="review-avatar">R</div>
+                    <div><div class="review-name">R Faith</div><div class="review-date">Local Guide · 28 reviews</div></div>
+                </div>
+                <div class="review-stars">★★★★★</div>
+                <p class="review-text">"The lemon pepper wings are the best I've ever had. Customer service is excellent and prices are reasonable. One bite and watch them disappear!"</p>
+            </div>
+            <div class="review-card">
+                <div class="review-card-header">
+                    <div class="review-avatar">G</div>
+                    <div><div class="review-name">Greg Owens</div><div class="review-date">1 review</div></div>
+                </div>
+                <div class="review-stars">★★★★★</div>
+                <p class="review-text">"I go here almost every day — magic special my fav, great customer service, friendly vibe. Those wangz and Philly fries are going down in history 🔥"</p>
+            </div>
+            <div class="review-card">
+                <div class="review-card-header">
+                    <div class="review-avatar">C</div>
+                    <div><div class="review-name">C Reed</div><div class="review-date">Local Guide · 78 reviews</div></div>
+                </div>
+                <div class="review-stars">★★★★★</div>
+                <p class="review-text">"My coworker put me on and I've never been disappointed with my food. Definitely worth walking in to get it 🤞🏼😋"</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="location-section" id="location">
+        <div class="section-header">
+            <h2>Find <span>Us</span></h2>
+            <p>Come through — we cook it fresh when you order</p>
+        </div>
+        <div class="location-card">
+            <div class="location-icon">📍</div>
+            <div class="location-address">567 E Holmes Rd</div>
+            <div class="location-city">Memphis, TN 38109</div>
+            <a href="tel:9013104284" class="location-phone">📞 (901) 310-4284</a>
+            <div style="margin-top: 1.5rem;"><span class="location-hours">🟢 Open · Closes 9 PM</span></div>
+            <div class="location-badges">
+                <span class="location-badge">🍽️ Dine-in</span>
+                <span class="location-badge">🛍️ Takeout</span>
+                <span class="location-badge">🚗 Delivery</span>
+                <span class="location-badge">💵 $10–20/person</span>
+            </div>
+            <p style="color: var(--text2); margin-top: 1.5rem; font-size: 0.85rem;">⭐ 4.6 ★★★★★ · 122+ Reviews · Black-Owned Business</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2024 <strong>Magic Wings & Things</strong> · 567 E Holmes Rd, Memphis, TN 38109 · (901) 310-4284</p>
+        <p style="margin-top: 0.5rem;">Made with <span class="love">❤️</span> in Memphis · Best Wings in the City</p>
+    </footer>
+
+    <script>
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+        hamburger.addEventListener('click', () => navLinks.classList.toggle('active'));
+        document.querySelectorAll('.nav-links a').forEach(l => l.addEventListener('click', () => navLinks.classList.remove('active')));
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 50));
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+                document.getElementById(btn.dataset.tab).classList.add('active');
+            });
+        });
+        document.querySelectorAll('a[href^="#"]').forEach(a => {
+            a.addEventListener('click', function(e) {
+                const t = document.querySelector(this.getAttribute('href'));
+                if (t) { e.preventDefault();
+                    window.scrollTo({ top: t.getBoundingClientRect().top + window.pageYOffset - 65, behavior: 'smooth' }); }
+            });
+        });
+        const observer = new IntersectionObserver((entries) => { entries.forEach(e => { if (e.isIntersecting) { e.target.style.opacity = '1';
+                    e.target.style.transform = 'translateY(0)'; } }) }, { threshold: 0.1 });
+        document.querySelectorAll('.menu-item, .review-card').forEach(el => { el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'all 0.5s ease';
+            observer.observe(el); });
+        setTimeout(() => { document.querySelectorAll('.menu-item, .review-card').forEach(el => { const r = el.getBoundingClientRect(); if (r.top < window.innerHeight) { el.style.opacity = '1';
+                    el.style.transform = 'translateY(0)'; } }); }, 300);
+    </script>
+</body>
+</html>
